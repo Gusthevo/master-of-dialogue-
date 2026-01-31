@@ -1,0 +1,50 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://dto1uofuvxt51"]
+
+[ext_resource type="FontFile" uid="uid://bqqb53uwauu4y" path="res://assets/Mini FX, Items & UI/Mini UI/RevMiniPixel.ttf" id="1_ldf80"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7d8l"]
+bg_color = Color(0.980392, 0.380392, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.980392, 0.772549, 0, 1)
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b6j5s"]
+bg_color = Color(0.980392, 0.380392, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.980392, 0.772549, 0, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ktsc"]
+bg_color = Color(0.980392, 0.380392, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.117647, 0.145098, 1)
+border_blend = true
+expand_margin_top = 5.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_st0r5"]
+bg_color = Color(0.980392, 0.772549, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.980392, 0.380392, 0, 1)
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/fonts/font = ExtResource("1_ldf80")
+Button/styles/focus = SubResource("StyleBoxFlat_v7d8l")
+Button/styles/hover = SubResource("StyleBoxFlat_b6j5s")
+Button/styles/normal = SubResource("StyleBoxFlat_8ktsc")
+Button/styles/pressed = SubResource("StyleBoxFlat_st0r5")

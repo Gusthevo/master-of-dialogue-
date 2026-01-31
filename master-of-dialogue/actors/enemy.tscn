@@ -1,0 +1,215 @@
+[gd_scene load_steps=13 format=3 uid="uid://bq18spmfqef7x"]
+
+[ext_resource type="Texture2D" uid="uid://v2oiugrwfec4" path="res://assets/Zombie Man/Walk.png" id="1_uvxgt"]
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_ws5st"]
+[ext_resource type="Texture2D" uid="uid://gpfsfvpeauaw" path="res://assets/Zombie Man/Hurt.png" id="3_hmcwd"]
+[ext_resource type="Texture2D" uid="uid://ymvarb5chdpi" path="res://assets/Zombie Man/Idle.png" id="4_slshq"]
+[ext_resource type="PackedScene" uid="uid://bmfhervoddm7h" path="res://prefabs/hitbox.tscn" id="5_tk2ny"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0gp1r"]
+radius = 13.0
+height = 60.0
+
+[sub_resource type="Animation" id="Animation_62f27"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_uvxgt")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("texture:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("texture:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8871w"]
+resource_name = "hurt"
+length = 0.1333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_hmcwd")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("texture:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("texture:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0318128, 0.0628653, 0.0954384),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_2l7wn"]
+resource_name = "standing"
+length = 0.1667
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_slshq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("texture:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("texture:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1, 0.1333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 7]
+}
+
+[sub_resource type="Animation" id="Animation_ulq4f"]
+resource_name = "walk"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_uvxgt")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("texture:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("texture:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1, 0.133333, 0.166667, 0.2, 0.233333, 0.266667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_soxb4"]
+_data = {
+"RESET": SubResource("Animation_62f27"),
+"hurt": SubResource("Animation_8871w"),
+"standing": SubResource("Animation_2l7wn"),
+"walk": SubResource("Animation_ulq4f")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4hk5"]
+size = Vector2(14, 4)
+
+[node name="enemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_ws5st")
+
+[node name="texture" type="Sprite2D" parent="."]
+position = Vector2(-0.25, 0)
+scale = Vector2(0.987805, 1)
+texture = ExtResource("1_uvxgt")
+hframes = 8
+
+[node name="collision" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(3, 20)
+shape = SubResource("CapsuleShape2D_0gp1r")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_soxb4")
+}
+autoplay = "walk"
+speed_scale = 0.3
+
+[node name="hitbox" parent="." instance=ExtResource("5_tk2ny")]
+
+[node name="collision" type="CollisionShape2D" parent="hitbox"]
+visible = false
+position = Vector2(9, -11)
+shape = SubResource("RectangleShape2D_i4hk5")
+
+[connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]

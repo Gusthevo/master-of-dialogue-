@@ -1,0 +1,163 @@
+[gd_scene load_steps=18 format=3 uid="uid://diipnlj4oxtkc"]
+
+[ext_resource type="Script" path="res://scripts/vicente.gd" id="1_nof3v"]
+[ext_resource type="Texture2D" uid="uid://bwwasdhfofuu" path="res://assets/imagens/personagem.png" id="2_u2p6p"]
+[ext_resource type="Texture2D" uid="uid://dt2kh4xi85vtf" path="res://assets/Vicente/sprite_0.png" id="2_vpxfd"]
+[ext_resource type="Texture2D" uid="uid://0mwxpvxibv0e" path="res://assets/Vicente/sprite_1.png" id="3_vx02c"]
+[ext_resource type="Texture2D" uid="uid://hsw78h7edwko" path="res://assets/Vicente/sprite_2.png" id="4_oaf0o"]
+[ext_resource type="Texture2D" uid="uid://3sawax2tjea3" path="res://assets/Vicente/sprite_3.png" id="5_cutuq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88op3"]
+atlas = ExtResource("2_u2p6p")
+region = Rect2(90, 0, 45, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvhoo"]
+atlas = ExtResource("2_u2p6p")
+region = Rect2(225, 0, 45, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppr3h"]
+atlas = ExtResource("2_u2p6p")
+region = Rect2(0, 0, 45, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha7ne"]
+atlas = ExtResource("2_u2p6p")
+region = Rect2(45, 0, 45, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ax57"]
+atlas = ExtResource("2_u2p6p")
+region = Rect2(90, 0, 45, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86ibh"]
+atlas = ExtResource("2_u2p6p")
+region = Rect2(135, 0, 45, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4fo3"]
+atlas = ExtResource("2_u2p6p")
+region = Rect2(180, 0, 45, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h46pp"]
+atlas = ExtResource("2_u2p6p")
+region = Rect2(225, 0, 45, 46)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ydm6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88op3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvhoo")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppr3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ha7ne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ax57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86ibh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4fo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h46pp")
+}],
+"loop": true,
+"name": &"run",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vpxfd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vx02c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_oaf0o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cutuq")
+}],
+"loop": true,
+"name": &"vicentão",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qru0"]
+size = Vector2(27.5, 57.9375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dh423"]
+size = Vector2(33, 59)
+
+[node name="Vicente" type="CharacterBody2D"]
+position = Vector2(-949, 245)
+collision_mask = 22
+script = ExtResource("1_nof3v")
+
+[node name="animator" type="AnimationPlayer" parent="."]
+
+[node name="anim" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1060.09, -18.58)
+scale = Vector2(1.8625, 1.88782)
+sprite_frames = SubResource("SpriteFrames_ydm6p")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(1052.75, -12)
+shape = SubResource("RectangleShape2D_6qru0")
+
+[node name="hurtbox" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 4
+
+[node name="collision" type="CollisionShape2D" parent="hurtbox"]
+position = Vector2(1052.5, -17.5)
+shape = SubResource("RectangleShape2D_dh423")
+debug_color = Color(0.800278, 0, 0.0607174, 0.42)
+
+[node name="remote" type="RemoteTransform2D" parent="."]
+
+[node name="camera" type="Camera2D" parent="."]
+position = Vector2(1269, -87)
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_left_margin = 0.0
+drag_right_margin = 0.5
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="ray_right" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(1068, -16)
+target_position = Vector2(18, 0)
+collision_mask = 4
+hit_from_inside = true
+
+[node name="ray_left" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(1037, -16)
+target_position = Vector2(-18, 0)
+collision_mask = 4
+hit_from_inside = true
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
